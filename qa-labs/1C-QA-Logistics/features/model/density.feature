@@ -1,10 +1,10 @@
-#language: ru
+# language: ru
 
 @model @density
 Функционал: Контроль отклонения фактической плотности
 
   Структура сценария: Контроль отклонения фактической плотности
-    Тогда выражение внутреннего языка '(?(<actual> < <minimum> Или <actual> > <maximum>, 1, 0)) = <expected>' истинно
+    И выражение внутреннего языка '(?(<actual> < <minimum> Или <actual> > <maximum>, 1, 0)) = <expected>' Истинно
 
   Примеры:
     | actual | minimum | maximum | expected |

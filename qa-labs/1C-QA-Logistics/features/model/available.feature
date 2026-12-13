@@ -1,10 +1,10 @@
-#language: ru
+# language: ru
 
 @model @available
 Функционал: Доступный остаток после утвержденных рейсов
 
   Структура сценария: Доступный остаток после утвержденных рейсов
-    Тогда выражение внутреннего языка '(<opening> + <arrival> - <approved>) = <expected>' истинно
+    И выражение внутреннего языка '(<opening> + <arrival> - <approved>) = <expected>' Истинно
 
   Примеры:
     | opening | arrival | approved | expected |

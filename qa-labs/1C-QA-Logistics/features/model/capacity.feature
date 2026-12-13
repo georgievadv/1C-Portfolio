@@ -1,10 +1,10 @@
-#language: ru
+# language: ru
 
 @model @capacity
 Функционал: Допустимый объем рейса с учетом бочки и остатка
 
   Структура сценария: Допустимый объем рейса с учетом бочки и остатка
-    Тогда выражение внутреннего языка '(Макс(0, Мин(<capacity>, <available>, <request>))) = <expected>' истинно
+    И выражение внутреннего языка '(Макс(0, Мин(<capacity>, <available>, <request>))) = <expected>' Истинно
 
   Примеры:
     | capacity | available | request | expected |
