@@ -1,10 +1,10 @@
-#language: ru
+# language: ru
 
 @model @acquiring
 Функционал: Расхождение между учетной системой и терминалом
 
   Структура сценария: Расхождение между учетной системой и терминалом
-    Тогда выражение внутреннего языка '(<sales> - <refunds> - <terminal>) = <expected>' истинно
+    И выражение внутреннего языка '(<sales> - <refunds> - <terminal>) = <expected>' Истинно
 
   Примеры:
     | sales | refunds | terminal | expected |

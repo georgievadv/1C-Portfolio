@@ -1,10 +1,10 @@
-#language: ru
+# language: ru
 
 @model @cash
 Функционал: Остаток наличных после ПКО, РКО и возвратов
 
   Структура сценария: Остаток наличных после ПКО, РКО и возвратов
-    Тогда выражение внутреннего языка '(<opening> + <receipts> - <expenses> - <refunds>) = <expected>' истинно
+    И выражение внутреннего языка '(<opening> + <receipts> - <expenses> - <refunds>) = <expected>' Истинно
 
   Примеры:
     | opening | receipts | expenses | refunds | expected |

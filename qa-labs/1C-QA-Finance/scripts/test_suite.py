@@ -5,6 +5,7 @@ from gherkin.parser import Parser
 
 from model import RULES
 from test_workflow import WorkflowChecks
+from test_va_compatibility import VACompatibilityChecks
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "test_data/cases.json").read_text(encoding="utf-8-sig"))
