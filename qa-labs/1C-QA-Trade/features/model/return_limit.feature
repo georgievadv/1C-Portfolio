@@ -1,10 +1,10 @@
-#language: ru
+# language: ru
 
 @model @return_limit
 Функционал: Ограничение повторного возврата
 
   Структура сценария: Ограничение повторного возврата
-    Тогда выражение внутреннего языка '(Макс(0, Мин(<requested>, <sold> - <returned>))) = <expected>' истинно
+    И выражение внутреннего языка '(Макс(0, Мин(<requested>, <sold> - <returned>))) = <expected>' Истинно
 
   Примеры:
     | sold | returned | requested | expected |

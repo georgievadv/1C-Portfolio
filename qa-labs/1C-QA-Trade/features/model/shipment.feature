@@ -1,10 +1,10 @@
-#language: ru
+# language: ru
 
 @model @shipment
 Функционал: Доступная отгрузка с учетом остатка и резерва
 
   Структура сценария: Доступная отгрузка с учетом остатка и резерва
-    Тогда выражение внутреннего языка '(Макс(0, Мин(<stock>, <own>, <demand> - <shipped>))) = <expected>' истинно
+    И выражение внутреннего языка '(Макс(0, Мин(<stock>, <own>, <demand> - <shipped>))) = <expected>' Истинно
 
   Примеры:
     | stock | own | demand | shipped | expected |
