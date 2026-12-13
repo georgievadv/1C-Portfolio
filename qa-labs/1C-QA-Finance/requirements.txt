@@ -1,0 +1,1 @@
+gherkin-official==32.1.1

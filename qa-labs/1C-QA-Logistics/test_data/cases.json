@@ -1,0 +1,265 @@
+[
+  {
+    "key": "capacity",
+    "args": [
+      "capacity",
+      "available",
+      "request"
+    ],
+    "cases": [
+      {
+        "id": "capacity-1",
+        "inputs": [
+          20,
+          100,
+          30
+        ],
+        "expected": 20
+      },
+      {
+        "id": "capacity-2",
+        "inputs": [
+          20,
+          12,
+          30
+        ],
+        "expected": 12
+      },
+      {
+        "id": "capacity-3",
+        "inputs": [
+          20,
+          100,
+          7
+        ],
+        "expected": 7
+      },
+      {
+        "id": "capacity-4",
+        "inputs": [
+          20,
+          -2,
+          7
+        ],
+        "expected": 0
+      },
+      {
+        "id": "capacity-5",
+        "inputs": [
+          0,
+          100,
+          20
+        ],
+        "expected": 0
+      },
+      {
+        "id": "capacity-6",
+        "inputs": [
+          20,
+          20,
+          20
+        ],
+        "expected": 20
+      }
+    ]
+  },
+  {
+    "key": "available",
+    "args": [
+      "opening",
+      "arrival",
+      "approved"
+    ],
+    "cases": [
+      {
+        "id": "available-1",
+        "inputs": [
+          100,
+          20,
+          90
+        ],
+        "expected": 30
+      },
+      {
+        "id": "available-2",
+        "inputs": [
+          100,
+          0,
+          120
+        ],
+        "expected": -20
+      },
+      {
+        "id": "available-3",
+        "inputs": [
+          0,
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "id": "available-4",
+        "inputs": [
+          0,
+          50,
+          50
+        ],
+        "expected": 0
+      },
+      {
+        "id": "available-5",
+        "inputs": [
+          100,
+          15,
+          0
+        ],
+        "expected": 115
+      },
+      {
+        "id": "available-6",
+        "inputs": [
+          50,
+          0,
+          70
+        ],
+        "expected": -20
+      }
+    ]
+  },
+  {
+    "key": "overlap",
+    "args": [
+      "start1",
+      "end1",
+      "start2",
+      "end2"
+    ],
+    "cases": [
+      {
+        "id": "overlap-1",
+        "inputs": [
+          420,
+          480,
+          450,
+          510
+        ],
+        "expected": 30
+      },
+      {
+        "id": "overlap-2",
+        "inputs": [
+          420,
+          480,
+          480,
+          540
+        ],
+        "expected": 0
+      },
+      {
+        "id": "overlap-3",
+        "inputs": [
+          420,
+          480,
+          300,
+          420
+        ],
+        "expected": 0
+      },
+      {
+        "id": "overlap-4",
+        "inputs": [
+          420,
+          480,
+          430,
+          440
+        ],
+        "expected": 10
+      },
+      {
+        "id": "overlap-5",
+        "inputs": [
+          420,
+          480,
+          420,
+          480
+        ],
+        "expected": 60
+      },
+      {
+        "id": "overlap-6",
+        "inputs": [
+          420,
+          480,
+          500,
+          600
+        ],
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "key": "density",
+    "args": [
+      "actual",
+      "minimum",
+      "maximum"
+    ],
+    "cases": [
+      {
+        "id": "density-1",
+        "inputs": [
+          1100,
+          1000,
+          1200
+        ],
+        "expected": 0
+      },
+      {
+        "id": "density-2",
+        "inputs": [
+          1000,
+          1000,
+          1200
+        ],
+        "expected": 0
+      },
+      {
+        "id": "density-3",
+        "inputs": [
+          1200,
+          1000,
+          1200
+        ],
+        "expected": 0
+      },
+      {
+        "id": "density-4",
+        "inputs": [
+          999,
+          1000,
+          1200
+        ],
+        "expected": 1
+      },
+      {
+        "id": "density-5",
+        "inputs": [
+          1201,
+          1000,
+          1200
+        ],
+        "expected": 1
+      },
+      {
+        "id": "density-6",
+        "inputs": [
+          1100,
+          1100,
+          1100
+        ],
+        "expected": 0
+      }
+    ]
+  }
+]

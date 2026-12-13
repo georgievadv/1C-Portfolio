@@ -1,0 +1,28 @@
+name: QA labs on Windows
+on:
+  push:
+    branches: ['training/qa-labs']
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+jobs:
+  validate:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [1C-QA-Trade, 1C-QA-Logistics, 1C-QA-Finance]
+    defaults:
+      run:
+        working-directory: qa-labs/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/test_suite.py

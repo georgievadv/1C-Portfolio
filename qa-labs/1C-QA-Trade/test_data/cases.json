@@ -1,0 +1,265 @@
+[
+  {
+    "key": "reserve",
+    "args": [
+      "stock",
+      "reserved",
+      "demand"
+    ],
+    "cases": [
+      {
+        "id": "reserve-1",
+        "inputs": [
+          100,
+          20,
+          40
+        ],
+        "expected": 40
+      },
+      {
+        "id": "reserve-2",
+        "inputs": [
+          100,
+          80,
+          40
+        ],
+        "expected": 20
+      },
+      {
+        "id": "reserve-3",
+        "inputs": [
+          100,
+          100,
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "id": "reserve-4",
+        "inputs": [
+          0,
+          0,
+          10
+        ],
+        "expected": 0
+      },
+      {
+        "id": "reserve-5",
+        "inputs": [
+          7,
+          10,
+          3
+        ],
+        "expected": 0
+      },
+      {
+        "id": "reserve-6",
+        "inputs": [
+          100,
+          0,
+          100
+        ],
+        "expected": 100
+      }
+    ]
+  },
+  {
+    "key": "shipment",
+    "args": [
+      "stock",
+      "own",
+      "demand",
+      "shipped"
+    ],
+    "cases": [
+      {
+        "id": "shipment-1",
+        "inputs": [
+          80,
+          30,
+          50,
+          20
+        ],
+        "expected": 30
+      },
+      {
+        "id": "shipment-2",
+        "inputs": [
+          10,
+          30,
+          50,
+          20
+        ],
+        "expected": 10
+      },
+      {
+        "id": "shipment-3",
+        "inputs": [
+          80,
+          10,
+          50,
+          20
+        ],
+        "expected": 10
+      },
+      {
+        "id": "shipment-4",
+        "inputs": [
+          80,
+          30,
+          50,
+          50
+        ],
+        "expected": 0
+      },
+      {
+        "id": "shipment-5",
+        "inputs": [
+          0,
+          0,
+          10,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "id": "shipment-6",
+        "inputs": [
+          80,
+          30,
+          50,
+          60
+        ],
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "key": "return_limit",
+    "args": [
+      "sold",
+      "returned",
+      "requested"
+    ],
+    "cases": [
+      {
+        "id": "return_limit-1",
+        "inputs": [
+          10,
+          0,
+          4
+        ],
+        "expected": 4
+      },
+      {
+        "id": "return_limit-2",
+        "inputs": [
+          10,
+          8,
+          4
+        ],
+        "expected": 2
+      },
+      {
+        "id": "return_limit-3",
+        "inputs": [
+          10,
+          10,
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "id": "return_limit-4",
+        "inputs": [
+          0,
+          0,
+          5
+        ],
+        "expected": 0
+      },
+      {
+        "id": "return_limit-5",
+        "inputs": [
+          5,
+          1,
+          4
+        ],
+        "expected": 4
+      },
+      {
+        "id": "return_limit-6",
+        "inputs": [
+          5,
+          8,
+          1
+        ],
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "key": "transfer",
+    "args": [
+      "source",
+      "destination",
+      "qty"
+    ],
+    "cases": [
+      {
+        "id": "transfer-1",
+        "inputs": [
+          100,
+          20,
+          35
+        ],
+        "expected": 120
+      },
+      {
+        "id": "transfer-2",
+        "inputs": [
+          100,
+          20,
+          100
+        ],
+        "expected": 120
+      },
+      {
+        "id": "transfer-3",
+        "inputs": [
+          0,
+          20,
+          5
+        ],
+        "expected": 20
+      },
+      {
+        "id": "transfer-4",
+        "inputs": [
+          1,
+          0,
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "id": "transfer-5",
+        "inputs": [
+          10,
+          10,
+          0
+        ],
+        "expected": 20
+      },
+      {
+        "id": "transfer-6",
+        "inputs": [
+          5,
+          8,
+          20
+        ],
+        "expected": 13
+      }
+    ]
+  }
+]
