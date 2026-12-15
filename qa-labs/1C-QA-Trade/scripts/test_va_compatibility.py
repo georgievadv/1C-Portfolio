@@ -5,7 +5,7 @@ from pathlib import Path
 from gherkin.parser import Parser
 
 ROOT = Path(__file__).resolve().parents[1]
-PATTERNS = [r'Я запускаю сценарий открытия TestClient или подключаю уже существующий', r'Я закрыл все окна клиентского приложения', r'Я открываю основную форму списка документа "[^"]+"', r'открылось окно "[^"]+"', r"выражение внутреннего языка '.+' Истинно", r'я выполняю код встроенного языка(?: на сервере \(Расширение\))?']
+PATTERNS = [r'Я запоминаю значение выражения .+ в переменную "[^"]+"', r'Я запускаю сценарий открытия TestClient или подключаю уже существующий', r'Я закрыл все окна клиентского приложения', r'Я открываю основную форму списка документа "[^"]+"', r'открылось окно "[^"]+"', r"выражение внутреннего языка '.+' Истинно", r'я выполняю код встроенного языка(?: на сервере \(Расширение\))?']
 
 class VACompatibilityChecks(unittest.TestCase):
     def test_target_version(self):
@@ -20,6 +20,9 @@ class VACompatibilityChecks(unittest.TestCase):
                 for node in child.values():
                     for step in node.get("steps", []):
                         with self.subTest(file=path.name, line=step["location"]["line"]):
+                            if step["keyword"].strip() == "*":
+                                self.assertTrue(step["text"].strip())
+                                continue  # Turbo Gherkin group heading, not an executable step.
                             self.assertTrue(any(re.fullmatch(p, step["text"], flags=re.I) for p in PATTERNS), step["text"])
                             self.assertNotRegex(step["text"], r"<[A-Za-z_][A-Za-z_0-9]*>", "Unresolved outline parameter")
                             if "docString" in step:
@@ -38,7 +41,10 @@ class VACompatibilityChecks(unittest.TestCase):
             self.assertEqual(len(scenarios), len(rule["cases"]), rule["key"])
             for scenario, case in zip(scenarios, rule["cases"]):
                 with self.subTest(case=case["id"]):
-                    self.assertTrue(scenario["name"].startswith(case["id"] + " — "))
+                    self.assertIn("@" + case["id"].replace("-", "_"), [tag["name"] for tag in scenario["tags"]])
                     self.assertFalse(scenario.get("examples"))
-                    self.assertEqual(len(scenario["steps"]), 1)
-                    self.assertTrue(scenario["steps"][0]["text"].endswith(" = " + str(case["expected"]) + "' Истинно"))
+                    steps = [s["text"] for s in scenario["steps"] if s["keyword"].strip() != "*"]
+                    for step, value in zip(steps, case["inputs"]):
+                        self.assertTrue(step.startswith("Я запоминаю значение выражения '" + str(value) + "' в переменную "), step)
+                    self.assertEqual(steps[-1], "выражение внутреннего языка 'Контекст.Результат = " + str(case["expected"]) + "' Истинно")
+                    self.assertGreater(len(steps), len(case["inputs"]) + 1)
