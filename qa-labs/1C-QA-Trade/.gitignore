@@ -21,3 +21,6 @@ VAParams.json
 
 # Generated Allure reports
 /reports/
+
+# Local Allure environment metadata
+/settings/environment.local.properties

@@ -11,6 +11,15 @@ if errorlevel 1 (
     echo ERROR: No test results found. Run a test in Vanessa Automation first.
     goto :failed
 )
+rem Preserve environment metadata written by the test runner.
+if not exist "allure-results\environment.properties" (
+    if exist "settings\environment.local.properties" (
+        copy /y "settings\environment.local.properties" "allure-results\environment.properties" >nul
+        if errorlevel 1 goto :failed
+    ) else (
+        echo NOTE: No local environment metadata configured.
+    )
+)
 if not exist ".allure-history\" mkdir ".allure-history"
 if not exist ".allure-history\" goto :failed
 powershell -NoProfile -Command "$ErrorActionPreference='Stop'; $files=Get-ChildItem -LiteralPath 'allure-results' -Filter '*-result.json' -File; foreach ($f in ($files | Sort-Object Name)) { $f.Name + ' ' + (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash }" > ".allure-history\current-fingerprint.txt"
