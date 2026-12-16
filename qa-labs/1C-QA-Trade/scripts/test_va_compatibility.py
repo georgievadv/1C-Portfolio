@@ -9,7 +9,7 @@ FOCUS_STEPS = ["я активизирую окно текущего клиент
 PATTERNS = [r'я запоминаю значение поля "[^"]+" как "[^"]+"', r'таблица "[^"]+" содержит (?:только указанные )?строки по шаблону:', r'В текущем окне я нажимаю кнопку командного интерфейса "[^"]+"', *(re.escape(s) for s in FOCUS_STEPS), r'Пауза \d+(?:[.,]\d+)?', r"""из выпадающего списка "[^"]+" я выбираю точное значение (?:"[^"]+"|'[^']+')""", r"""элемент формы "[^"]+" стал равен (?:"[^"]+"|'[^']+')""", r'в таблице "[^"]+" я нажимаю на кнопку "[^"]+"', r'в таблице "[^"]+" из выпадающего списка "[^"]+" я выбираю по строке "[^"]+"', r'в таблице "[^"]+" в поле "[^"]+" я ввожу текст "[^"]+"', r'в таблице "[^"]+" я завершаю редактирование строки', r'таблица "[^"]+" стала равной:', r'в панели функций я выбираю "[^"]+"', r'в открытой форме я нажимаю на кнопку с заголовком "[^"]+"', r'элементы формы присутствуют на форме', r'В панели разделов я выбираю "[^"]+"', r'Я запоминаю значение выражения .+ в переменную "[^"]+"', r'Я запускаю сценарий открытия TestClient или подключаю уже существующий', r'Я закрыл все окна клиентского приложения', r'Я открываю основную форму списка документа "[^"]+"', r'открылось окно "[^"]+"', r"выражение внутреннего языка '.+' Истинно", r'я выполняю код встроенного языка(?: на сервере \(Расширение\))?']
 
 
-# Additional step forms recorded and exercised in CT-001 on VA 1.2.043.47.
+# Additional step forms exercised in CT-001, CT-002 and CT-003 on VA 1.2.043.47.
 # This is a local allowlist, not a complete Vanessa step registry.
 QUOTED = r"""(?:"[^"]+"|'[^']+')"""
 PATTERNS += [
@@ -19,6 +19,10 @@ PATTERNS += [
     rf'из выпадающего списка с именем {QUOTED} я выбираю точное значение {QUOTED}',
     rf'я жду закрытия окна {QUOTED} в течение \d+ секунд',
     rf'я жду, что таблица {QUOTED} станет содержать строки в течение \d+ секунд:',
+    r'я закрываю все окна клиентского приложения',
+    rf'в логе сообщений TestClient есть строка по шаблону {QUOTED}',
+    rf'в таблице {QUOTED} я перехожу к строке:',
+    rf'в таблице {QUOTED} я выбираю текущую строку',
 ]
 
 class VACompatibilityChecks(unittest.TestCase):
@@ -49,7 +53,8 @@ class VACompatibilityChecks(unittest.TestCase):
     def test_return_focus(self):
         for path in sorted((ROOT / "features").rglob("*.feature")):
             doc = Parser().parse(path.read_text(encoding="utf-8-sig"))
-            needs_focus = path.parent.name in ("ui", "integration")
+            area = path.relative_to(ROOT / "features").parts[0]
+            needs_focus = area in ("ui", "integration")
             for child in doc["feature"]["children"]:
                 if "scenario" not in child:
                     continue
@@ -57,10 +62,16 @@ class VACompatibilityChecks(unittest.TestCase):
                 steps = [s["text"] for s in scenario["steps"] if s["keyword"].strip() != "*"]
                 with self.subTest(file=path.name, scenario=scenario["name"]):
                     if needs_focus:
-                        self.assertEqual(steps[-2:], FOCUS_STEPS)
-                        self.assertEqual(steps.count(FOCUS_STEPS[1]), 1)
+                        # UI scenarios may finish by closing client windows instead of switching focus.
+                        closes_windows = area == "ui" and steps[-1:] == ["я закрываю все окна клиентского приложения"]
+                        if closes_windows:
+                            self.assertTrue(all(step not in steps for step in FOCUS_STEPS))
+                        else:
+                            self.assertEqual(steps[-2:], FOCUS_STEPS)
+                            for step in FOCUS_STEPS:
+                                self.assertEqual(steps.count(step), 1)
                     else:
-                        self.assertNotIn(FOCUS_STEPS[1], steps)
+                        self.assertTrue(all(step not in steps for step in FOCUS_STEPS))
 
     def test_expanded_model_cases(self):
         data = json.loads((ROOT / "test_data/cases.json").read_text(encoding="utf-8-sig"))
