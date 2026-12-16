@@ -2,7 +2,7 @@
 
 @ui
 @negative
-@club66580877 (@counterparty)
+@counterparty
 
 Функционал: Проверка обязательных полей контрагента
 

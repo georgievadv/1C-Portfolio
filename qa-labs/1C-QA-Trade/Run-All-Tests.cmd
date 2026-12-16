@@ -31,7 +31,7 @@ start "" /wait "%ONEC%" ENTERPRISE ^
  /N "Администратор" ^
  /TestManager ^
  /Execute "%VA%" ^
-/C"StartFeaturePlayer;ShowMainForm;DisableFeatureLoadOnOpenForm;VAParams=%PARAMS%;КаталогФич=%ROOT%features\ui\counterparties;ЗавершитьРаботуСистемы"
+/C"StartFeaturePlayer;ShowMainForm;DisableFeatureLoadOnOpenForm;VAParams=%PARAMS%;КаталогФич=%ROOT%features\ui\Counterparties;ЗавершитьРаботуСистемы"
 set "TEST_EXIT=%ERRORLEVEL%"
 
 echo [2/2] Generating Allure report...
