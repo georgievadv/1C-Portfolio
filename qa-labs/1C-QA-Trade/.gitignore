@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.local.json
+.env
+*.dt
+*.1CD
+*.1cd
+allure-results/
+allure-report/
+logs/
+
+# Keep selected standalone Allure reports, ignore generated auxiliary files.
+/reports/*/*
+!/reports/*/index.html
+
+# Local history pointer and run fingerprint
+/.allure-history/

@@ -1,0 +1,258 @@
+[
+  {
+    "key": "cash",
+    "args": [
+      "opening",
+      "receipts",
+      "expenses",
+      "refunds"
+    ],
+    "cases": [
+      {
+        "id": "cash-1",
+        "inputs": [
+          10000,
+          5000,
+          2000,
+          1000
+        ],
+        "expected": 12000
+      },
+      {
+        "id": "cash-2",
+        "inputs": [
+          0,
+          1000,
+          1000,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "id": "cash-3",
+        "inputs": [
+          1000,
+          0,
+          0,
+          0
+        ],
+        "expected": 1000
+      },
+      {
+        "id": "cash-4",
+        "inputs": [
+          1000,
+          0,
+          1500,
+          0
+        ],
+        "expected": -500
+      },
+      {
+        "id": "cash-5",
+        "inputs": [
+          5000,
+          1000,
+          0,
+          1000
+        ],
+        "expected": 5000
+      },
+      {
+        "id": "cash-6",
+        "inputs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "key": "acquiring",
+    "args": [
+      "sales",
+      "refunds",
+      "terminal"
+    ],
+    "cases": [
+      {
+        "id": "acquiring-1",
+        "inputs": [
+          12000,
+          2000,
+          10000
+        ],
+        "expected": 0
+      },
+      {
+        "id": "acquiring-2",
+        "inputs": [
+          12000,
+          2000,
+          9900
+        ],
+        "expected": 100
+      },
+      {
+        "id": "acquiring-3",
+        "inputs": [
+          12000,
+          2000,
+          10100
+        ],
+        "expected": -100
+      },
+      {
+        "id": "acquiring-4",
+        "inputs": [
+          1000,
+          1000,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "id": "acquiring-5",
+        "inputs": [
+          0,
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "id": "acquiring-6",
+        "inputs": [
+          1000,
+          0,
+          1100
+        ],
+        "expected": -100
+      }
+    ]
+  },
+  {
+    "key": "inventory",
+    "args": [
+      "book",
+      "actual"
+    ],
+    "cases": [
+      {
+        "id": "inventory-1",
+        "inputs": [
+          10000,
+          10000
+        ],
+        "expected": 0
+      },
+      {
+        "id": "inventory-2",
+        "inputs": [
+          10000,
+          9950
+        ],
+        "expected": -50
+      },
+      {
+        "id": "inventory-3",
+        "inputs": [
+          10000,
+          10050
+        ],
+        "expected": 50
+      },
+      {
+        "id": "inventory-4",
+        "inputs": [
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "id": "inventory-5",
+        "inputs": [
+          0,
+          100
+        ],
+        "expected": 100
+      },
+      {
+        "id": "inventory-6",
+        "inputs": [
+          100,
+          0
+        ],
+        "expected": -100
+      }
+    ]
+  },
+  {
+    "key": "split",
+    "args": [
+      "total",
+      "cash",
+      "card"
+    ],
+    "cases": [
+      {
+        "id": "split-1",
+        "inputs": [
+          15000,
+          5000,
+          10000
+        ],
+        "expected": 0
+      },
+      {
+        "id": "split-2",
+        "inputs": [
+          15000,
+          5000,
+          9000
+        ],
+        "expected": 1000
+      },
+      {
+        "id": "split-3",
+        "inputs": [
+          15000,
+          5000,
+          11000
+        ],
+        "expected": -1000
+      },
+      {
+        "id": "split-4",
+        "inputs": [
+          5000,
+          0,
+          5000
+        ],
+        "expected": 0
+      },
+      {
+        "id": "split-5",
+        "inputs": [
+          5000,
+          5000,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "id": "split-6",
+        "inputs": [
+          0,
+          0,
+          0
+        ],
+        "expected": 0
+      }
+    ]
+  }
+]

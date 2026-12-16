@@ -1,0 +1,12 @@
+# Local settings and generated files
+VAParams.json
+*.local.json
+.env
+*.1CD
+*.1cd
+*.dt
+allure-results/
+allure-report/
+.allure-history/
+__pycache__/
+.venv/
