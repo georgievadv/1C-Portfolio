@@ -1,7 +1,7 @@
 name: QA labs on Windows
 on:
   push:
-    branches: ['training/qa-labs']
+    branches: ['qa-labs']
 permissions:
   contents: read
 env:
