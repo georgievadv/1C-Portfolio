@@ -15,3 +15,9 @@ logs/
 
 # Local history pointer and run fingerprint
 /.allure-history/
+/settings/VAParams.json
+# Local Vanessa Automation settings
+VAParams.json
+
+# Generated Allure reports
+/reports/
