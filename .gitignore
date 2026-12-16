@@ -10,3 +10,17 @@ allure-report/
 .allure-history/
 __pycache__/
 .venv/
+
+# Local credentials, backups and generated test artifacts
+.env.*
+!.env.example
+*.local.properties
+*.local.cmd
+*.local.ps1
+*.pem
+*.key
+*.pfx
+*.p12
+allure-results-backup/
+reports/
+logs/

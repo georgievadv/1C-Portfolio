@@ -9,10 +9,6 @@ allure-results/
 allure-report/
 logs/
 
-# Keep selected standalone Allure reports, ignore generated auxiliary files.
-/reports/*/*
-!/reports/*/index.html
-
 # Local history pointer and run fingerprint
 /.allure-history/
 /settings/VAParams.json
@@ -24,3 +20,4 @@ VAParams.json
 
 # Local Allure environment metadata
 /settings/environment.local.properties
+/allure-results-backup/
