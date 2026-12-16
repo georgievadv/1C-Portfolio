@@ -5,8 +5,8 @@ from pathlib import Path
 from gherkin.parser import Parser
 
 ROOT = Path(__file__).resolve().parents[1]
-FOCUS_STEP = 'я делаю клик по заголовку Vanessa Automation'
-PATTERNS = [FOCUS_STEP, r'Я запоминаю значение выражения .+ в переменную "[^"]+"', r'Я запускаю сценарий открытия TestClient или подключаю уже существующий', r'Я закрыл все окна клиентского приложения', r'Я открываю основную форму списка документа "[^"]+"', r'открылось окно "[^"]+"', r"выражение внутреннего языка '.+' Истинно", r'я выполняю код встроенного языка(?: на сервере \(Расширение\))?']
+FOCUS_STEPS = ["я активизирую окно текущего клиента тестирования","я нажимаю сочетание клавиш \"Alt+Tab\""]
+PATTERNS = [*(re.escape(s) for s in FOCUS_STEPS), r'Я запоминаю значение выражения .+ в переменную "[^"]+"', r'Я запускаю сценарий открытия TestClient или подключаю уже существующий', r'Я закрыл все окна клиентского приложения', r'Я открываю основную форму списка документа "[^"]+"', r'открылось окно "[^"]+"', r"выражение внутреннего языка '.+' Истинно", r'я выполняю код встроенного языка(?: на сервере \(Расширение\))?']
 
 class VACompatibilityChecks(unittest.TestCase):
     def test_target_version(self):
@@ -36,14 +36,18 @@ class VACompatibilityChecks(unittest.TestCase):
     def test_return_focus(self):
         for path in sorted((ROOT / "features").rglob("*.feature")):
             doc = Parser().parse(path.read_text(encoding="utf-8-sig"))
+            needs_focus = path.parent.name in ("ui", "integration")
             for child in doc["feature"]["children"]:
                 if "scenario" not in child:
                     continue
                 scenario = child["scenario"]
                 steps = [s["text"] for s in scenario["steps"] if s["keyword"].strip() != "*"]
                 with self.subTest(file=path.name, scenario=scenario["name"]):
-                    self.assertEqual(steps[-1], FOCUS_STEP)
-                    self.assertEqual(steps.count(FOCUS_STEP), 1)
+                    if needs_focus:
+                        self.assertEqual(steps[-2:], FOCUS_STEPS)
+                        self.assertEqual(steps.count(FOCUS_STEPS[1]), 1)
+                    else:
+                        self.assertNotIn(FOCUS_STEPS[1], steps)
 
     def test_expanded_model_cases(self):
         data = json.loads((ROOT / "test_data/cases.json").read_text(encoding="utf-8-sig"))
@@ -59,6 +63,5 @@ class VACompatibilityChecks(unittest.TestCase):
                     steps = [s["text"] for s in scenario["steps"] if s["keyword"].strip() != "*"]
                     for step, value in zip(steps, case["inputs"]):
                         self.assertTrue(step.startswith("Я запоминаю значение выражения '" + str(value) + "' в переменную "), step)
-                    self.assertEqual(steps[-1], FOCUS_STEP)
-                    self.assertEqual(steps[-2], "выражение внутреннего языка 'Контекст.Результат = " + str(case["expected"]) + "' Истинно")
+                    self.assertEqual(steps[-1], "выражение внутреннего языка 'Контекст.Результат = " + str(case["expected"]) + "' Истинно")
                     self.assertGreater(len(steps), len(case["inputs"]) + 1)
