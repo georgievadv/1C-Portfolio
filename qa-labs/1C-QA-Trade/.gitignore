@@ -12,3 +12,6 @@ logs/
 # Keep selected standalone Allure reports, ignore generated auxiliary files.
 /reports/*/*
 !/reports/*/index.html
+
+# Local history pointer and run fingerprint
+/.allure-history/
